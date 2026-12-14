@@ -1,0 +1,28 @@
+<UserControl x:Class="Sentinela.App.Paginas.PaginaEscanear"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
+    <DockPanel Margin="0,0,0,24">
+        <StackPanel DockPanel.Dock="Top">
+            <TextBlock Text="Escanear arquivos" Style="{StaticResource Titulo}" />
+            <TextBlock Style="{StaticResource Subtitulo}"
+                       Text="Analisa arquivos com as regras do Sentinela, as listas de vírus conhecidos e o antivírus instalado (AMSI). O que for malicioso vai para a quarentena." />
+            <WrapPanel>
+                <ui:Button x:Name="BtnDownloads" Content="Escanear Downloads" Icon="{ui:SymbolIcon ArrowDownload24}" Appearance="Primary" Click="Downloads_Click" Margin="0,0,8,8" />
+                <ui:Button x:Name="BtnPasta" Content="Escolher pasta..." Icon="{ui:SymbolIcon Folder24}" Click="Pasta_Click" Margin="0,0,8,8" />
+                <ui:Button x:Name="BtnArquivo" Content="Escolher arquivo..." Icon="{ui:SymbolIcon Document24}" Click="Arquivo_Click" Margin="0,0,8,8" />
+                <ui:Button x:Name="BtnCancelar" Content="Parar" Icon="{ui:SymbolIcon Stop24}" Click="Cancelar_Click" Margin="0,0,8,8" Visibility="Collapsed" />
+            </WrapPanel>
+            <ui:Card x:Name="Progresso" Margin="0,8,0,0" Visibility="Collapsed">
+                <StackPanel>
+                    <TextBlock x:Name="TxtProgresso" Text="" FontWeight="SemiBold" />
+                    <TextBlock x:Name="TxtArquivo" Text="" Style="{StaticResource Fraco}" TextTrimming="CharacterEllipsis" Margin="0,4,0,8" />
+                    <ProgressBar x:Name="Barra" IsIndeterminate="True" Height="4" />
+                </StackPanel>
+            </ui:Card>
+            <TextBlock x:Name="TxtResultado" Text="Resultados" Style="{StaticResource Secao}" Visibility="Collapsed" />
+        </StackPanel>
+        <ui:ListView x:Name="ListaResultados" ItemTemplate="{StaticResource ModeloLinha}" MouseDoubleClick="Resultado_DoubleClick"
+                  ScrollViewer.HorizontalScrollBarVisibility="Disabled" />
+    </DockPanel>
+</UserControl>

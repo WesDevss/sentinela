@@ -1,0 +1,21 @@
+<UserControl x:Class="Sentinela.App.Paginas.PaginaHistorico"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
+    <DockPanel Margin="0,0,0,24">
+        <StackPanel DockPanel.Dock="Top">
+            <TextBlock Text="Histórico" Style="{StaticResource Titulo}" />
+            <TextBlock Style="{StaticResource Subtitulo}" Text="Tudo que o Sentinela viu e fez: detecções, mudanças no sistema (programa novo na inicialização, novo administrador...), limpezas e atualizações." />
+            <WrapPanel Margin="0,0,0,8">
+                <ComboBox x:Name="Filtro" Width="220" SelectionChanged="Filtro_SelectionChanged" Margin="0,0,8,0">
+                    <ComboBoxItem Content="Tudo" IsSelected="True" />
+                    <ComboBoxItem Content="Só alertas" />
+                    <ComboBoxItem Content="Detecções de arquivos" />
+                    <ComboBoxItem Content="Mudanças no sistema" />
+                </ComboBox>
+                <ui:Button Content="Abrir pasta de dados" Icon="{ui:SymbolIcon FolderOpen24}" Click="Pasta_Click" />
+            </WrapPanel>
+        </StackPanel>
+        <ui:ListView x:Name="Lista" ItemTemplate="{StaticResource ModeloLinha}" ScrollViewer.HorizontalScrollBarVisibility="Disabled" />
+    </DockPanel>
+</UserControl>

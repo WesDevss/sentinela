@@ -1,0 +1,58 @@
+<UserControl x:Class="Sentinela.App.Paginas.PaginaLimpar"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="0,0,0,32">
+            <TextBlock Text="Limpar" Style="{StaticResource Titulo}" />
+            <TextBlock Style="{StaticResource Subtitulo}"
+                       Text="Remove programas de acesso remoto, o que abre sozinho de forma suspeita e executáveis estranhos. Primeiro você vê o plano e escolhe; nada é apagado de vez: tudo vai para a Quarentena e pode ser restaurado." />
+            <WrapPanel>
+                <ui:Button x:Name="BtnAnalisar" Content="Montar plano de limpeza" Icon="{ui:SymbolIcon Search24}" Appearance="Primary" Click="Analisar_Click" Margin="0,0,8,8" />
+                <ui:Button x:Name="BtnExecutar" Content="Limpar o que está marcado" Icon="{ui:SymbolIcon Broom24}" Appearance="Danger" Click="Executar_Click" Margin="0,0,8,8" Visibility="Collapsed" />
+            </WrapPanel>
+            <ui:Card x:Name="Progresso" Margin="0,8,0,0" Visibility="Collapsed">
+                <StackPanel>
+                    <TextBlock x:Name="TxtEtapa" Text="" FontWeight="SemiBold" Margin="0,0,0,8" />
+                    <ProgressBar IsIndeterminate="True" Height="4" />
+                </StackPanel>
+            </ui:Card>
+            <ui:InfoBar x:Name="AvisoEmpresa" IsOpen="False" IsClosable="False" Severity="Warning" Margin="0,8,0,0"
+                        Title="PC de empresa" />
+
+            <StackPanel x:Name="PainelFamilias" Visibility="Collapsed">
+                <TextBlock Text="Programas de acesso remoto encontrados" Style="{StaticResource Secao}" />
+                <TextBlock Text="Ligue &quot;Manter&quot; para os que você usa ou que são da TI. Os outros serão removidos." Style="{StaticResource Fraco}" Margin="0,0,0,8" />
+                <ui:Card>
+                    <ItemsControl x:Name="ListaFamilias">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,4">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Nome}" FontWeight="SemiBold" />
+                                        <TextBlock Text="{Binding Dica}" Style="{StaticResource Fraco}" />
+                                    </StackPanel>
+                                    <ui:ToggleSwitch Grid.Column="1" IsChecked="{Binding Manter, Mode=TwoWay}" OnContent="Manter" OffContent="Remover"
+                                                     Click="Familia_Click" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ui:Card>
+            </StackPanel>
+
+            <StackPanel x:Name="Plano" />
+
+            <StackPanel x:Name="PainelLog" Visibility="Collapsed">
+                <TextBlock Text="Resultado" Style="{StaticResource Secao}" />
+                <ui:Card>
+                    <ItemsControl x:Name="ListaLog" ItemTemplate="{StaticResource ModeloLinha}" />
+                </ui:Card>
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

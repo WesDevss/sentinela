@@ -1,0 +1,40 @@
+<UserControl x:Class="Sentinela.App.Paginas.PaginaQuarentena"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
+    <DockPanel Margin="0,0,0,24">
+        <StackPanel DockPanel.Dock="Top">
+            <TextBlock Text="Quarentena" Style="{StaticResource Titulo}" />
+            <TextBlock Style="{StaticResource Subtitulo}"
+                       Text="Tudo que o Sentinela isolou ou removeu fica guardado aqui, sem poder rodar. Marque os itens para restaurar ao lugar original ou excluir de vez." />
+            <WrapPanel>
+                <ui:Button x:Name="BtnRestaurar" Content="Restaurar" Icon="{ui:SymbolIcon ArrowUndo24}" Click="Restaurar_Click" Margin="0,0,8,8" IsEnabled="False" />
+                <ui:Button x:Name="BtnExcluir" Content="Excluir de vez" Icon="{ui:SymbolIcon Delete24}" Appearance="Danger" Click="Excluir_Click" Margin="0,0,8,8" IsEnabled="False" />
+                <CheckBox x:Name="ChkTodos" Content="Mostrar também restaurados e excluídos" Margin="8,0,0,8" Checked="Filtro_Click" Unchecked="Filtro_Click" />
+            </WrapPanel>
+            <ui:InfoBar x:Name="Aviso" IsOpen="False" Margin="0,0,0,8" />
+        </StackPanel>
+        <ui:ListView x:Name="Lista" SelectionMode="Extended" SelectionChanged="Lista_SelectionChanged" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+            <ui:ListView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Margin="0,6">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="36" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <ui:SymbolIcon Symbol="{Binding Icone}" FontSize="20" VerticalAlignment="Top" />
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="{Binding Titulo}" TextWrapping="Wrap" FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding Linha2}" Style="{StaticResource Fraco}" />
+                        </StackPanel>
+                        <Border Grid.Column="2" CornerRadius="10" Padding="10,2" Margin="12,0,0,0" VerticalAlignment="Top"
+                                Background="{DynamicResource ControlFillColorSecondaryBrush}">
+                            <TextBlock Text="{Binding Estado}" FontSize="12" />
+                        </Border>
+                    </Grid>
+                </DataTemplate>
+            </ui:ListView.ItemTemplate>
+        </ui:ListView>
+    </DockPanel>
+</UserControl>

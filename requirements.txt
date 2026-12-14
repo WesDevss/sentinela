@@ -1,0 +1,3 @@
+# Opcionais: o Sentinela funciona sem eles, mas detecta mais com eles.
+yara-python>=4.5
+pefile>=2024.8.26

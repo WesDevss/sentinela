@@ -1,0 +1,2 @@
+# Um SHA-256 por linha. Arquivos com estes hashes são tratados como maliciosos.
+# Exemplo de uso: o time de TI recebe um alerta de um anexo malicioso e cola o hash aqui.

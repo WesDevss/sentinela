@@ -1,0 +1,79 @@
+<UserControl x:Class="Sentinela.App.Paginas.PaginaInicio"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="0,0,0,32">
+            <TextBlock Text="Início" Style="{StaticResource Titulo}" />
+            <TextBlock Text="Resumo da proteção deste computador." Style="{StaticResource Subtitulo}" />
+
+            <!-- Situação geral -->
+            <Border x:Name="Destaque" CornerRadius="12" Padding="28,24">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <ui:SymbolIcon x:Name="IconeStatus" Symbol="ShieldCheckmark24" Filled="True" FontSize="64" Foreground="White" />
+                    <StackPanel Grid.Column="1" Margin="24,0,0,0" VerticalAlignment="Center">
+                        <TextBlock x:Name="TxtStatus" Text="Seu PC está protegido" FontSize="26" FontWeight="SemiBold" Foreground="White" />
+                        <TextBlock x:Name="TxtStatusDet" Text="" FontSize="14" Foreground="#E6FFFFFF" TextWrapping="Wrap" Margin="0,4,0,0" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right">
+                        <TextBlock x:Name="TxtNota" Text="--" FontSize="44" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" />
+                        <TextBlock Text="nota de segurança" FontSize="12" Foreground="#E6FFFFFF" HorizontalAlignment="Center" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Atalhos -->
+            <UniformGrid Columns="4" Margin="-6,16,-6,0">
+                <ui:CardAction Margin="6" Click="Escanear_Click" Icon="{ui:SymbolIcon DocumentSearch24}">
+                    <StackPanel>
+                        <TextBlock Text="Escanear arquivos" FontWeight="SemiBold" />
+                        <TextBlock Text="Downloads ou uma pasta" Style="{StaticResource Fraco}" />
+                    </StackPanel>
+                </ui:CardAction>
+                <ui:CardAction Margin="6" Click="Verificar_Click" Icon="{ui:SymbolIcon ShieldTask24}">
+                    <StackPanel>
+                        <TextBlock Text="Verificar o PC" FontWeight="SemiBold" />
+                        <TextBlock Text="Acesso remoto e golpes" Style="{StaticResource Fraco}" />
+                    </StackPanel>
+                </ui:CardAction>
+                <ui:CardAction Margin="6" Click="Postura_Click" Icon="{ui:SymbolIcon ArrowSync24}">
+                    <StackPanel>
+                        <TextBlock Text="Reavaliar agora" FontWeight="SemiBold" />
+                        <TextBlock x:Name="TxtQuando" Text="Windows e antivírus" Style="{StaticResource Fraco}" />
+                    </StackPanel>
+                </ui:CardAction>
+                <ui:CardAction Margin="6" Click="Quarentena_Click" Icon="{ui:SymbolIcon LockClosed24}">
+                    <StackPanel>
+                        <TextBlock Text="Quarentena" FontWeight="SemiBold" />
+                        <TextBlock x:Name="TxtQuarentena" Text="0 itens" Style="{StaticResource Fraco}" />
+                    </StackPanel>
+                </ui:CardAction>
+            </UniformGrid>
+
+            <Grid Margin="0,8,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="16" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="Proteções do Windows" Style="{StaticResource Secao}" />
+                    <ui:Card VerticalAlignment="Stretch">
+                        <ItemsControl x:Name="ListaChecagens" ItemTemplate="{StaticResource ModeloLinha}" />
+                    </ui:Card>
+                </StackPanel>
+                <StackPanel Grid.Column="2">
+                    <TextBlock Text="Últimos acontecimentos" Style="{StaticResource Secao}" />
+                    <ui:Card>
+                        <ItemsControl x:Name="ListaEventos" ItemTemplate="{StaticResource ModeloLinha}" />
+                    </ui:Card>
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

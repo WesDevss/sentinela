@@ -1,0 +1,106 @@
+# Compila e testa o Sentinela a cada envio. Quando uma tag vX.Y.Z é enviada,
+# publica um Release com o instalador; os Sentinelas instalados se atualizam sozinhos a partir dele.
+name: Sentinela
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*.*.*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compilar:
+    runs-on: windows-latest
+    env:
+      TEM_CERT: ${{ secrets.CERT_PFX_BASE64 != '' }}
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Versão
+        id: versao
+        run: |
+          $v = '${{ github.ref_name }}'
+          if ($v -notmatch '^v\d+\.\d+\.\d+$') { $v = 'v0.0.${{ github.run_number }}' }
+          "numero=$($v.TrimStart('v'))" >> $env:GITHUB_OUTPUT
+
+      - name: Testes do núcleo
+        run: dotnet run --project tests/Sentinela.Testes -c Release
+
+      - name: Publicar (exe único, com o .NET embutido)
+        run: >
+          dotnet publish src/Sentinela.App -c Release -r win-x64 --self-contained true
+          -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true
+          -p:DebugType=none -p:Version=${{ steps.versao.outputs.numero }}
+          -p:SentinelaRepositorio=${{ github.repository }}
+          -o publicar
+
+      # Opcional: assinatura digital. Crie os segredos CERT_PFX_BASE64 e CERT_SENHA no repositório.
+      # Com assinatura, o antivírus confia mais no programa e a atualização exige o mesmo assinante.
+      - name: Assinar o programa
+        if: env.TEM_CERT == 'true'
+        env:
+          CERT_PFX_BASE64: ${{ secrets.CERT_PFX_BASE64 }}
+          CERT_SENHA: ${{ secrets.CERT_SENHA }}
+        run: |
+          $pfx = Join-Path $env:RUNNER_TEMP 'cert.pfx'
+          [IO.File]::WriteAllBytes($pfx, [Convert]::FromBase64String($env:CERT_PFX_BASE64))
+          $signtool = Get-ChildItem 'C:\Program Files (x86)\Windows Kits\10\bin\*\x64\signtool.exe' | Sort-Object FullName -Descending | Select-Object -First 1
+          & $signtool.FullName sign /f $pfx /p $env:CERT_SENHA /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 publicar\Sentinela.exe
+          Remove-Item $pfx
+
+      - name: Montar instalador
+        run: |
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /Q "/DVersao=${{ steps.versao.outputs.numero }}" "/DPasta=..\publicar" instalador\Sentinela.iss
+
+      - name: Assinar o instalador
+        if: env.TEM_CERT == 'true'
+        env:
+          CERT_PFX_BASE64: ${{ secrets.CERT_PFX_BASE64 }}
+          CERT_SENHA: ${{ secrets.CERT_SENHA }}
+        run: |
+          $pfx = Join-Path $env:RUNNER_TEMP 'cert.pfx'
+          [IO.File]::WriteAllBytes($pfx, [Convert]::FromBase64String($env:CERT_PFX_BASE64))
+          $signtool = Get-ChildItem 'C:\Program Files (x86)\Windows Kits\10\bin\*\x64\signtool.exe' | Sort-Object FullName -Descending | Select-Object -First 1
+          & $signtool.FullName sign /f $pfx /p $env:CERT_SENHA /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 saida\Sentinela-Setup.exe
+          Remove-Item $pfx
+
+      - name: Hash
+        run: |
+          $h = (Get-FileHash saida\Sentinela-Setup.exe -Algorithm SHA256).Hash.ToLower()
+          "$h  Sentinela-Setup.exe" | Set-Content -Encoding ascii saida\SHA256SUMS.txt
+          Get-Content saida\SHA256SUMS.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Sentinela-Setup-${{ steps.versao.outputs.numero }}
+          path: app/saida/*
+
+  publicar:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: compilar
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: saida
+          merge-multiple: true
+      - name: Criar Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ github.ref_name }}" saida/Sentinela-Setup.exe saida/SHA256SUMS.txt \
+            --repo "${{ github.repository }}" --title "Sentinela ${{ github.ref_name }}" --generate-notes

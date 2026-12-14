@@ -1,0 +1,110 @@
+<UserControl x:Class="Sentinela.App.Paginas.PaginaConfig"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="0,0,0,32" MaxWidth="900" HorizontalAlignment="Left">
+            <TextBlock Text="Configurações" Style="{StaticResource Titulo}" />
+            <TextBlock Text="As mudanças valem na hora." Style="{StaticResource Subtitulo}" />
+
+            <TextBlock Text="Proteção" Style="{StaticResource Secao}" />
+            <ui:CardControl Icon="{ui:SymbolIcon Eye24}" Margin="0,0,0,4">
+                <ui:CardControl.Header>
+                    <StackPanel><TextBlock Text="Vigiar arquivos novos" FontWeight="SemiBold" /><TextBlock Text="Analisa tudo que chega nas pastas abaixo" Style="{StaticResource Fraco}" /></StackPanel>
+                </ui:CardControl.Header>
+                <ui:ToggleSwitch x:Name="TgMonitor" Click="Salvar_Click" />
+            </ui:CardControl>
+            <ui:CardControl Icon="{ui:SymbolIcon LockClosed24}" Margin="0,0,0,4">
+                <ui:CardControl.Header>
+                    <StackPanel><TextBlock Text="Quando achar algo malicioso" FontWeight="SemiBold" /><TextBlock Text="Suspeitos sempre só geram aviso" Style="{StaticResource Fraco}" /></StackPanel>
+                </ui:CardControl.Header>
+                <ComboBox x:Name="CbAcao" Width="220" SelectionChanged="Salvar_Click">
+                    <ComboBoxItem Content="Colocar em quarentena" Tag="quarentena" />
+                    <ComboBoxItem Content="Só avisar" Tag="alertar" />
+                </ComboBox>
+            </ui:CardControl>
+            <ui:CardControl Icon="{ui:SymbolIcon Shield24}" Margin="0,0,0,4">
+                <ui:CardControl.Header>
+                    <StackPanel><TextBlock Text="Perguntar também ao antivírus instalado (AMSI)" FontWeight="SemiBold" /><TextBlock x:Name="TxtAmsi" Text="" Style="{StaticResource Fraco}" /></StackPanel>
+                </ui:CardControl.Header>
+                <ui:ToggleSwitch x:Name="TgAmsi" Click="Salvar_Click" />
+            </ui:CardControl>
+            <ui:CardExpander Icon="{ui:SymbolIcon FolderSearch24}" Margin="0,0,0,4">
+                <ui:CardExpander.Header>
+                    <StackPanel><TextBlock Text="Pastas vigiadas" FontWeight="SemiBold" /><TextBlock x:Name="TxtPastas" Text="" Style="{StaticResource Fraco}" /></StackPanel>
+                </ui:CardExpander.Header>
+                <StackPanel>
+                    <ListBox x:Name="LbPastas" MaxHeight="200" />
+                    <WrapPanel Margin="0,8,0,0">
+                        <ui:Button Content="Adicionar pasta..." Icon="{ui:SymbolIcon Add24}" Click="AddPasta_Click" Margin="0,0,8,0" />
+                        <ui:Button Content="Remover selecionada" Icon="{ui:SymbolIcon Subtract24}" Click="RemPasta_Click" Margin="0,0,8,0" />
+                        <ui:Button Content="Voltar ao padrão" Click="PadraoPastas_Click" />
+                    </WrapPanel>
+                </StackPanel>
+            </ui:CardExpander>
+
+            <TextBlock Text="Programa" Style="{StaticResource Secao}" />
+            <ui:CardControl Icon="{ui:SymbolIcon Power24}" Margin="0,0,0,4">
+                <ui:CardControl.Header>
+                    <StackPanel><TextBlock Text="Abrir junto com o Windows" FontWeight="SemiBold" /><TextBlock x:Name="TxtInicio" Text="Fica perto do relógio, vigiando" Style="{StaticResource Fraco}" /></StackPanel>
+                </ui:CardControl.Header>
+                <ui:ToggleSwitch x:Name="TgInicio" Click="Salvar_Click" />
+            </ui:CardControl>
+            <ui:CardControl Icon="{ui:SymbolIcon Alert24}" Margin="0,0,0,4">
+                <ui:CardControl.Header>
+                    <TextBlock Text="Mostrar notificações" FontWeight="SemiBold" />
+                </ui:CardControl.Header>
+                <ui:ToggleSwitch x:Name="TgNotif" Click="Salvar_Click" />
+            </ui:CardControl>
+            <ui:CardControl Icon="{ui:SymbolIcon DarkTheme24}" Margin="0,0,0,4">
+                <ui:CardControl.Header>
+                    <TextBlock Text="Tema" FontWeight="SemiBold" />
+                </ui:CardControl.Header>
+                <ComboBox x:Name="CbTema" Width="220" SelectionChanged="Salvar_Click">
+                    <ComboBoxItem Content="Igual ao Windows" Tag="sistema" />
+                    <ComboBoxItem Content="Escuro" Tag="escuro" />
+                    <ComboBoxItem Content="Claro" Tag="claro" />
+                </ComboBox>
+            </ui:CardControl>
+
+            <TextBlock Text="Atualizações" Style="{StaticResource Secao}" />
+            <ui:CardControl Icon="{ui:SymbolIcon ArrowSync24}" Margin="0,0,0,4">
+                <ui:CardControl.Header>
+                    <StackPanel>
+                        <TextBlock x:Name="TxtVersao" Text="Sentinela" FontWeight="SemiBold" />
+                        <TextBlock x:Name="TxtAtualizacao" Text="" Style="{StaticResource Fraco}" />
+                    </StackPanel>
+                </ui:CardControl.Header>
+                <StackPanel Orientation="Horizontal">
+                    <ui:Button x:Name="BtnInstalar" Content="Instalar agora" Appearance="Primary" Click="Instalar_Click" Margin="0,0,8,0" Visibility="Collapsed" />
+                    <ui:Button x:Name="BtnVerificar" Content="Procurar atualização" Click="VerificarApp_Click" />
+                </StackPanel>
+            </ui:CardControl>
+            <ui:CardControl Icon="{ui:SymbolIcon CloudArrowDown24}" Margin="0,0,0,4">
+                <ui:CardControl.Header>
+                    <StackPanel><TextBlock Text="Instalar versões novas sozinho" FontWeight="SemiBold" /><TextBlock Text="Baixa do GitHub, confere o hash e instala sem perguntar" Style="{StaticResource Fraco}" /></StackPanel>
+                </ui:CardControl.Header>
+                <ui:ToggleSwitch x:Name="TgAuto" Click="Salvar_Click" />
+            </ui:CardControl>
+            <ui:CardExpander Icon="{ui:SymbolIcon Code24}" Margin="0,0,0,4">
+                <ui:CardExpander.Header>
+                    <StackPanel><TextBlock Text="Repositório do GitHub" FontWeight="SemiBold" /><TextBlock x:Name="TxtRepo" Text="" Style="{StaticResource Fraco}" /></StackPanel>
+                </ui:CardExpander.Header>
+                <StackPanel>
+                    <TextBlock Text="Formato dono/repositorio. Deixe vazio para usar o que veio no instalador." Style="{StaticResource Fraco}" Margin="0,0,0,6" />
+                    <ui:TextBox x:Name="TbRepo" PlaceholderText="dono/repositorio" LostFocus="Salvar_Click" />
+                </StackPanel>
+            </ui:CardExpander>
+            <ui:CardExpander Icon="{ui:SymbolIcon Database24}" Margin="0,0,0,4">
+                <ui:CardExpander.Header>
+                    <StackPanel><TextBlock Text="Lista de vírus conhecidos (MalwareBazaar)" FontWeight="SemiBold" /><TextBlock x:Name="TxtAssinaturas" Text="" Style="{StaticResource Fraco}" /></StackPanel>
+                </ui:CardExpander.Header>
+                <StackPanel>
+                    <TextBlock Text="Crie uma chave gratuita em auth.abuse.ch e cole aqui. Ela fica só neste PC." Style="{StaticResource Fraco}" Margin="0,0,0,6" />
+                    <ui:PasswordBox x:Name="PbChave" PlaceholderText="Auth-Key do abuse.ch" LostFocus="Salvar_Click" />
+                    <ui:Button x:Name="BtnAssinaturas" Content="Atualizar agora" Icon="{ui:SymbolIcon ArrowDownload24}" Click="Assinaturas_Click" Margin="0,8,0,0" />
+                </StackPanel>
+            </ui:CardExpander>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

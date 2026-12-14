@@ -1,0 +1,25 @@
+<UserControl x:Class="Sentinela.App.Paginas.PaginaVerificar"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="0,0,0,32">
+            <TextBlock Text="Verificar o PC" Style="{StaticResource Titulo}" />
+            <TextBlock Style="{StaticResource Subtitulo}"
+                       Text="Confere antivírus, proteções do Windows, programas de acesso remoto (AnyDesk, TeamViewer...), o que abre sozinho, instaladores baixados, programas novos e extensões dos navegadores. Só olha: não muda nada." />
+            <WrapPanel>
+                <ui:Button x:Name="BtnVerificar" Content="Verificar agora" Icon="{ui:SymbolIcon ShieldTask24}" Appearance="Primary" Click="Verificar_Click" Margin="0,0,8,8" />
+                <ui:Button x:Name="BtnSalvar" Content="Salvar relatório" Icon="{ui:SymbolIcon Save24}" Click="Salvar_Click" Margin="0,0,8,8" IsEnabled="False" />
+                <ui:Button x:Name="BtnLimpar" Content="Ir para a limpeza" Icon="{ui:SymbolIcon Broom24}" Click="Limpar_Click" Margin="0,0,8,8" Visibility="Collapsed" />
+            </WrapPanel>
+            <ui:Card x:Name="Progresso" Margin="0,8,0,0" Visibility="Collapsed">
+                <StackPanel>
+                    <TextBlock x:Name="TxtEtapa" Text="Começando..." FontWeight="SemiBold" Margin="0,0,0,8" />
+                    <ProgressBar IsIndeterminate="True" Height="4" />
+                </StackPanel>
+            </ui:Card>
+            <ui:InfoBar x:Name="Aviso" IsOpen="False" IsClosable="False" Margin="0,8,0,0" />
+            <StackPanel x:Name="Secoes" Margin="0,8,0,0" />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

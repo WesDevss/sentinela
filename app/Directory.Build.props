@@ -1,0 +1,15 @@
+<Project>
+  <PropertyGroup>
+    <!-- O workflow do GitHub troca a versão pela tag (vX.Y.Z). -->
+    <Version>1.0.0</Version>
+    <Product>Sentinela</Product>
+    <Company>Sentinela</Company>
+    <Copyright>Sentinela</Copyright>
+    <!-- "dono/repositorio" no GitHub de onde vêm as atualizações. Vazio = sem atualização automática. -->
+    <SentinelaRepositorio Condition="'$(SentinelaRepositorio)' == ''"></SentinelaRepositorio>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <AssemblyMetadata Include="RepositorioGitHub" Value="$(SentinelaRepositorio)" />
+  </ItemGroup>
+</Project>
